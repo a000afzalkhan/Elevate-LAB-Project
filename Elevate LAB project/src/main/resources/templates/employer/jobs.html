@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Jobs</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+<section class="container">
+    <h2>My Job Listings</h2>
+    <div class="success" th:if="${msg}" th:text="${msg}"></div>
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+    <a class="button" th:href="@{/employer/jobs/new}">Post Job</a>
+
+    <div class="job-list">
+        <div class="job-card" th:each="job : ${jobs}">
+            <h3 th:text="${job.title}"></h3>
+            <div class="sub" th:text="${job.location + ' • ' + job.employmentType}"></div>
+            <p th:text="${#strings.abbreviate(job.description, 0, 160)}"></p>
+            <a class="button" th:href="@{'/employer/jobs/' + ${job.id} + '/applications'}">View Applications</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

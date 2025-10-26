@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<section class="container">
+    <h2>Search Jobs</h2>
+    <form method="get" th:action="@{/}">
+        <input type="text" name="keyword" placeholder="Keyword" th:value="${keyword}">
+        <input type="text" name="location" placeholder="Location" th:value="${location}">
+        <select name="type">
+            <option th:value="" th:selected="${type == null or type == ''}">Any Type</option>
+            <option th:value="Full-time" th:selected="${type == 'Full-time'}">Full-time</option>
+            <option th:value="Part-time" th:selected="${type == 'Part-time'}">Part-time</option>
+            <option th:value="Contract" th:selected="${type == 'Contract'}">Contract</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    <h3 th:if="${#lists.isEmpty(jobs)}">No jobs found</h3>
+    <div class="job-list" th:if="${!#lists.isEmpty(jobs)}">
+        <div class="job-card" th:each="job : ${jobs}">
+            <h3 th:text="${job.title}"></h3>
+            <div class="sub" th:text="${job.location + ' • ' + job.employmentType}"></div>
+            <p th:text="${#strings.abbreviate(job.description, 0, 160)}"></p>
+            <a th:href="@{'/jobs/' + ${job.id}}">View Details</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

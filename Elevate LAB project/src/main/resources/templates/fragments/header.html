@@ -1,0 +1,25 @@
+<div xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" th:fragment="header">
+    <nav style="display:flex;gap:12px;padding:12px;border-bottom:1px solid #ddd;align-items:center;">
+        <a th:href="@{/}"><strong>Job Portal</strong></a>
+        <a th:href="@{/}">Browse Jobs</a>
+
+        <span style="flex:1"></span>
+
+        <span sec:authorize="isAuthenticated()">
+            Hello, <span sec:authentication="name"></span>
+        </span>
+
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Login</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/register}">Register</a>
+
+        <a sec:authorize="hasRole('EMPLOYER')" th:href="@{/employer/jobs}">My Jobs</a>
+        <a sec:authorize="hasRole('EMPLOYER')" th:href="@{/employer/jobs/new}">Post Job</a>
+
+        <a sec:authorize="hasRole('APPLICANT')" th:href="@{/applications}">My Applications</a>
+
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="margin:0;">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+</div>

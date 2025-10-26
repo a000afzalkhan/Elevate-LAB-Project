@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Job Portal System – Project Report</title>
+  <style>
+    :root { --fg: #0f172a; --muted:#475569; --accent:#2563eb; }
+    body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--fg); margin: 40px; line-height: 1.5; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 22px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+    p, li { font-size: 14px; }
+    .muted { color: var(--muted); }
+    code { background:#f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    ul { margin: 6px 0 10px 18px; }
+    ol { margin: 6px 0 10px 18px; }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Job Portal System – Project Report</h1>
+  <div class="meta">Stack: Java 17, Spring Boot 3, Thymeleaf, Spring Data JPA, Spring Security, MySQL, Maven</div>
+
+  <h2>Introduction</h2>
+  <p>
+    Hiring workflows often require a simple yet robust interface for publishing job openings and processing applications.
+    The goal of this project is to provide an end-to-end solution: user registration and login with distinct roles
+    (Employer, Applicant), CRUD for jobs, candidate applications with status updates, and practical search/filter
+    functionality to quickly find relevant positions. The app follows a layered architecture to improve maintainability
+    and extensibility.
+  </p>
+
+  <h2>Abstract</h2>
+  <p>
+    This project implements a role-based Job Portal web application where employers can create and manage job listings
+    while applicants can browse, search, apply, and track application statuses. The system is built with Spring Boot
+    and integrates authentication/authorization, server-side rendered views (Thymeleaf), and a relational schema on MySQL.
+    The deliverables include a runnable web app, seeded test users, and a MySQL dump for schema and sample data.
+  </p>
+
+  <h2>Tools Used</h2>
+  <ul>
+    <li><b>Java 17</b> – modern language features and long-term support.</li>
+    <li><b>Spring Boot 3.3</b> – application framework and auto-configuration.</li>
+    <li><b>Spring Web</b> – MVC controllers and routing.</li>
+    <li><b>Thymeleaf</b> – server-side HTML templating.</li>
+    <li><b>Spring Data JPA</b> – ORM for database access.</li>
+    <li><b>Spring Security</b> – authentication and role-based authorization.</li>
+    <li><b>Validation</b> – request/DTO validation.</li>
+    <li><b>Lombok</b> – reduce boilerplate in entities and DTOs.</li>
+    <li><b>MySQL</b> – persistent relational datastore.</li>
+    <li><b>Maven</b> – build, dependency management, and app packaging.</li>
+  </ul>
+
+  <h2>Steps Involved in Building the Project</h2>
+  <ol>
+    <li>
+      <b>Project scaffolding</b> – Initialized a Spring Boot Maven project with required starters in <code>pom.xml</code>.
+      Added Lombok and DevTools for productivity.
+    </li>
+    <li>
+      <b>Database configuration</b> – Configured MySQL in <code>src/main/resources/application.properties</code> with
+      environment-variable overrides (<code>JDBC_URL</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>) and
+      enabled <code>spring.jpa.hibernate.ddl-auto=update</code> for automatic schema generation during development.
+    </li>
+    <li>
+      <b>Domain modeling</b> – Implemented entities <code>User</code>, <code>Job</code>, and <code>JobApplication</code>
+      under <code>com.elevatelab.jobportal.model</code>, with enums <code>Role</code> and <code>JobApplicationStatus</code>.
+      Mapped relations (employer-to-job, applicant-to-application) and set audit timestamps via <code>@PrePersist</code>.
+    </li>
+    <li>
+      <b>Data access layer</b> – Created repositories (<code>UserRepository</code>, <code>JobRepository</code>,
+      <code>JobApplicationRepository</code>) for CRUD and search (JPQL with keyword, location, and type filters).
+    </li>
+    <li>
+      <b>Business logic services</b> – Added services for user registration (<code>UserService</code>), job management
+      (<code>JobService</code>), and applications (<code>ApplicationService</code>) including checks to prevent duplicate
+      applications and employer-only status updates.
+    </li>
+    <li>
+      <b>Security</b> – Configured <code>SecurityConfig</code> for custom login, role-based access restrictions
+      (<code>/employer/**</code> for employers, <code>/applications</code> for applicants), and CSRF-protected forms.
+      Implemented a <code>UserDetailsService</code> backed by the <code>users</code> table and a BCrypt password encoder.
+    </li>
+    <li>
+      <b>Web layer & UI</b> – Built MVC controllers (<code>AuthController</code>, <code>HomeController</code>,
+      <code>EmployerController</code>, <code>ApplicationController</code>) and Thymeleaf templates for browsing/searching jobs,
+      viewing details, posting jobs, applying, and reviewing applications. Added a shared header fragment and basic CSS.
+    </li>
+    <li>
+      <b>Seeding & DB dump</b> – Added <code>DataInitializer</code> to seed test users and jobs at startup. Provided
+      <code>db/job_portal_dump.sql</code> containing schema and sample inserts suitable for MySQL import.
+    </li>
+    <li>
+      <b>Verification</b> – Run the app and validate flows: register/login, post jobs (employer), search/browse, apply
+      (applicant), and update application statuses (employer).
+    </li>
+  </ol>
+
+  <h2>Conclusion</h2>
+  <p>
+    The Job Portal meets the stated objectives with a clean architecture, secure authentication, and practical features
+    for both employers and applicants. The stack choices (Spring Boot, Thymeleaf, JPA, and MySQL) balance development
+    velocity and reliability. The codebase is ready for further enhancements such as resume uploads, advanced analytics,
+    and email notifications.
+  </p>
+</body>
+</html>
